@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Projekt Fizike</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #0f0f1a;
+    color: white;
+    overflow-x: hidden;
+}
+
+/* ===== NAVIGATION ===== */
+nav {
+    position: fixed;
+    width: 100%;
+    padding: 15px;
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+}
+
+nav a {
+    text-decoration: none;
+    color: white;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #00ffff;
+    transform: scale(1.1);
+}
+
+/* ===== HERO SECTION ===== */
+header {
+    height: 100vh;
+    background: url("https://chasingcoconuts.co/wp-content/uploads/2023/12/1-2-1024x683.png") no-repeat center center/cover; /* YOUR CUSTOM IMAGE */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+}
+
+header::after {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.65);
+    top: 0;
+    left: 0;
+}
+
+.hero-content {
+    z-index: 1;
+    animation: fadeIn 2s ease-in-out;
+}
+
+.hero-content h1 {
+    font-size: 3rem;
+}
+
+.hero-content p {
+    margin-top: 15px;
+    font-size: 1.2rem;
+    opacity: 0.9;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(20px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+/* ===== SECTIONS ===== */
+section {
+    padding: 100px 10%;
+    text-align: center;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+    margin-top: 50px;
+}
+
+.card {
+    background: rgba(255,255,255,0.1);
+    padding: 25px;
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+    transition: 0.4s;
+    cursor: pointer;
+    opacity: 0;
+    transform: translateY(30px);
+}
+
+.card:hover {
+    transform: scale(1.05);
+    background: rgba(255,255,255,0.2);
+}
+
+button {
+    margin-top: 30px;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 25px;
+    background: #00ffff;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: white;
+    transform: scale(1.1);
+}
+
+footer {
+    padding: 20px;
+    background: rgba(0,0,0,0.7);
+    text-align: center;
+}
+.card-link {
+    text-decoration: none;
+    color: lightblue;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <a href="#about">Rreth Nesh</a>
+    <a href="#team">Skuadra</a>
+    <a href="#features">Përmbajtja e Projektit</a>
+    <a href="#contact">Kontakt</a>
+</nav>
+
+<header>
+    <div class="hero-content">
+        <h1>Clean Water Crew</h1>
+        <p>EcoBoat – Një hap më afër një bote pa mbeturina plastike.</p>
+    </div>
+</header>
+
+<section id="about">
+    <h2>Rreth nesh</h2>
+    <p>Ne jemi Clean Water Crew, një grup i ri që lufton kundër ndotjes së ujit me ide inovative. Me EcoBoat, varkën tonë pastruese, ne i japim natyrës një shans të dytë.</p>
+</br><p>Ndotja e ujërave në Shqipëri është një problem serioz që prek lumenjtë, liqenet dhe zonat bregdetare,</p>
+<p>duke ndikuar në ekosistem dhe në cilësinë e jetës. Clean Water Crew është një grup i angazhuar në ndërmarrjen e zgjidhjeve konkrete dhe</p> 
+<p>të realizueshme. Projekti ynë, EcoBoat, është një varkë e projektuar me sistem mbledhës mbeturinash që pastron sipërfaqen e ujit</p>
+<p>dhe demonstron se teknologjia e thjeshtë mund të sjellë ndikim real. Përmes këtij modeli synojmë jo vetëm pastrimin fizik të ujërave,</p> 
+<p>por edhe rritjen e ndërgjegjësimit dhe promovimin e përgjegjësisë qytetare për mbrojtjen e mjedisit.</p></br>
+</section>
+
+<section id="team">
+    <h2>Njihuni me skuadrën e CleanWaterCrew (CWC)</h2>
+    <div class="cards">
+        <div class="card" onclick="showInfo('Asija udhëheq ekipin në aspektin teknik, duke dizajnuar dhe monitoruar strukturën e EcoBoat. Ajo siguron që çdo pjesë e projektit të funksionojë sipas standardeve, koordinon aktivitetet e grupit dhe mbikëqyr përparimin e punës për të arritur qëllimet e projektit.')">
+            <h3>Asija Delilaj</h3>
+            <p>Inxhinierja e Strukturës dhe koordinatore e grupit</p>
+        </div>
+        <div class="card" onclick="showInfo('Armandi përpunon të dhënat e mbledhura dhe zhvillon platforma web për projektin. Ai krijon faqe interaktive, analizon informacionin në mënyrë vizuale dhe siguron që përdoruesit të kenë qasje të lehtë dhe të qartë në rezultatet e EcoBoat')">
+            <h3>Armand Rama</h3>
+            <p>Analist i të Dhënave dhe Zhvillues i Web-it</p>
+        </div>
+        <div class="card" onclick="showInfo('Najda menaxhon prezantimet vizuale dhe demonstrimet praktike të EcoBoat. Ajo përgatit video, fotografi dhe materiale edukative, duke komunikuar efektivisht idetë e projektit tek audienca dhe duke organizuar demonstrime për publikun.')">
+            <h3>Najda Kryeziu</h3>
+            <p>Menaxhere e Mediave Vizuale dhe Demonstrimit të EcoBoat</p>
+        </div>
+        <div class="card" onclick="showInfo('Arli krijon materialet vizuale të projektit dhe harton strategjitë e marketingut për promovimin e EcoBoat. Ai merret me dizajnin e logove, postimeve dhe prezentimeve, duke siguruar një imazh profesional dhe tërheqës për publikun.')">
+            <h3>Arli Katroshi</h3>
+            <p>Dizajner Grafik dhe Specialist Marketingu</p>
+        </div>
+        <div class="card" onclick="showInfo('Roeli është përgjegjës për mbledhjen, analizimin dhe interpretimin e të dhënave të projektit. Ai harton pyetësorë, zhvillon metoda statistikore dhe siguron që informacioni i grumbulluar të jetë i saktë dhe i besueshëm për marrjen e vendimeve të bazuara në të dhëna.')">
+            <h3>Roel Libro</h3>
+            <p>Koordinatori i Hulumtimit dhe Statistikave</p>
+        </div>
+    </div>
+</section>
+
+<section id="features">
+    <h2>Përmbajtja e Projektit</h2>
+
+    <div class="cards">
+
+        <a href="https://vinnyscool.github.io/Fizika/" target="_blank" class="card-link">
+            <div class="card">
+                <h3>Ndotja e Ujit</h3>
+                <p>Kliko për më shumë informacion</p>
+            </div>
+        </a>
+
+        <a href="https://fizikaweb.github.io/Statistikat/" target="_blank" class="card-link">
+            <div class="card">
+                <h3>Statistika</h3>
+                <p>Kliko për të parë statistikat</p>
+            </div>
+        </a>
+
+        <a href="https://fizikaweb.github.io/Ecoboati/" target="_blank" class="card-link">
+            <div class="card">
+                <h3>Ecoboat</h3>
+                <p>Kliko për të parë më mirë Ecoboat</p>
+            </div>
+        </a>
+
+    </div>
+</section>
+<section id="contact">
+    <h2>Na kontaktoni për më shumë</h2>
+    <p>Email: cleanwatercrew@gmail.com</p>
+</section>
+
+<footer>
+    © 2026 Clean Water Crew, CWC, në ndihmë të Tokës
+</footer>
+
+<script>
+function showInfo(info){
+    alert(info);
+}
+
+/* Scroll Reveal Animation */
+window.addEventListener("scroll", function(){
+    const cards = document.querySelectorAll(".card");
+    const trigger = window.innerHeight - 100;
+
+    cards.forEach(card => {
+        const top = card.getBoundingClientRect().top;
+        if(top < trigger){
+            card.style.opacity = "1";
+            card.style.transform = "translateY(0)";
+        }
+    });
+});
+
+/* Toggle Dark Overlay Effect */
+function changeOverlay(){
+    const header = document.querySelector("header");
+    if(header.style.filter === "brightness(0.7)"){
+        header.style.filter = "brightness(1)";
+    } else {
+        header.style.filter = "brightness(0.7)";
+    }
+}
+</script>
+
+</body>
+</html>
